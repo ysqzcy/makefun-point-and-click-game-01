@@ -29,6 +29,18 @@ const caps: DossierCaps = {
 };
 
 mkdirSync(out, { recursive: true });
+
+// Fail fast with a readable reason when the entry is incomplete, instead
+// of copying a half-built tree and letting buildDossier stop mid-way.
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('main.ts: game/index.html is missing — the game has no page to open.');
+  process.exit(1);
+}
+if (!existsSync(join(here, 'screenshots'))) {
+  console.error('main.ts: screenshots/ is missing — the entry needs 3 or 4 screenshots.');
+  process.exit(1);
+}
+
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
