@@ -1,0 +1,195 @@
+/* The Last Light of Gull Rock — overlay chrome for the canvas scene. */
+* { box-sizing: border-box; }
+
+/* The overlay rules below set display explicitly, which would beat the
+   user-agent's [hidden] rule — so hidden always wins here. */
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1526;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 1.6));
+  height: min(100vh, calc(100vw / 1.6));
+  margin: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+
+/* Floating name tag that follows the cursor over a hotspot. */
+#hoverLabel {
+  position: absolute;
+  z-index: 5;
+  padding: 4px 10px;
+  border: 1px solid #e8d9a8;
+  border-radius: 999px;
+  background: rgba(13, 21, 38, 0.92);
+  color: #f4e8c1;
+  font-size: 15px;
+  font-style: italic;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translate(-50%, -160%);
+}
+
+/* Dialogue bar pinned to the bottom, above the inventory strip. */
+#dialogue {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 96px;
+  z-index: 4;
+  padding: 14px 20px 12px;
+  border: 2px solid #c9a86a;
+  border-radius: 10px;
+  background: rgba(20, 16, 10, 0.93);
+  color: #f4e8c1;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+#speaker {
+  margin: 0 0 4px;
+  color: #e8b64c;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#line {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+#continueHint {
+  margin: 8px 0 0;
+  text-align: right;
+  color: #b9a06a;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Inventory strip along the very bottom. */
+#inventory {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 72px;
+  padding: 0 16px;
+  background: linear-gradient(to bottom, #241a10, #171008);
+  border-top: 2px solid #c9a86a;
+  color: #e8d9a8;
+}
+
+#inventoryTitle {
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+#slots { display: flex; gap: 10px; }
+
+.slot {
+  width: 52px;
+  height: 52px;
+  border: 1px solid #8a6f3c;
+  border-radius: 8px;
+  background: rgba(244, 232, 193, 0.08);
+  color: #f4e8c1;
+  font-size: 11px;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.slot.empty {
+  border-style: dashed;
+  color: #7a6742;
+  cursor: default;
+}
+
+.slot.selected {
+  border-color: #ffd76a;
+  outline: 2px solid #ffd76a;
+  background: rgba(255, 215, 106, 0.18);
+}
+
+.slot .glyph { display: block; font-size: 22px; line-height: 1.2; }
+
+#selectedHint {
+  margin-left: auto;
+  color: #b9a06a;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Ending card over the lit scene. */
+#ending {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(10, 14, 28, 0.45);
+  color: #fdf3cf;
+  text-align: center;
+}
+
+#ending h1 {
+  margin: 0;
+  font-size: 44px;
+  text-shadow: 0 2px 18px rgba(255, 205, 92, 0.8);
+}
+
+#ending p {
+  max-width: 520px;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+#playAgain {
+  margin-top: 14px;
+  padding: 10px 26px;
+  border: 2px solid #ffd76a;
+  border-radius: 999px;
+  background: #2a1f10;
+  color: #ffd76a;
+  font-family: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

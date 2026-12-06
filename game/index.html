@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light of Gull Rock</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="scene" width="1280" height="800"
+    aria-label="The Last Light of Gull Rock: a point and click adventure on a cliff at dusk. Click the glowing spots to look, talk and use things."></canvas>
+  <div id="hoverLabel" hidden></div>
+  <section id="dialogue" hidden>
+    <p id="speaker"></p>
+    <p id="line"></p>
+    <p id="continueHint">click or press Enter to continue</p>
+  </section>
+  <section id="inventory" aria-label="Inventory">
+    <span id="inventoryTitle">Satchel</span>
+    <div id="slots"></div>
+    <span id="selectedHint">click an item, then click where to use it</span>
+  </section>
+  <div id="ending" hidden>
+    <h1>The light is lit.</h1>
+    <p>Gull Rock stands. The mail ship Sable answers with three long blasts of her horn.</p>
+    <button id="playAgain" type="button">Play again</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
